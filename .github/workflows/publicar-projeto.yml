@@ -1,0 +1,25 @@
+name: Publicar projeto
+on:
+  push:
+    paths:
+      - '.github/workflows/publicar-projeto.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e extrair projeto
+        run: |
+          curl -fsSL -o /tmp/projeto.zip "https://muse.ai/files/1522640420922489/1185126920590420/v0c7tky7tkw33rl52szlfu7v/controle-financeiro-java21.zip"
+          unzip -o /tmp/projeto.zip -d .
+          rm -f /tmp/projeto.zip
+      - name: Commit e push
+        run: |
+          git config user.name "Luiz Alberto Mamede"
+          git config user.email "mamedebr@gmail.com"
+          git add -A
+          git commit -m "feat: projeto completo de controle financeiro com Java 21 e Spring Boot" || echo "sem alteracoes"
+          git push
